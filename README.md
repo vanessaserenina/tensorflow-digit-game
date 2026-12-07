@@ -1,10 +1,25 @@
 # ✏️ Digit Drawing Game
 
-A fun interactive game where you draw handwritten digits and a CNN model tries to recognize them in real time — with a countdown timer, scoring system, difficulty levels, and a feedback-based retraining loop.
+**Draw a digit before time runs out and see whether a convolutional neural network recognizes it.**
 
 > Inspired by [Google's Quick, Draw!](https://quickdraw.withgoogle.com/)
 
----
+[Run the game](#-getting-started) · [Controls](#-controls) · [Model and retraining](#-feedback--retraining)
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A["Choose a difficulty"] --> B["Draw the displayed digit"]
+    B --> C["Press Enter for a prediction"]
+    C -->|Correct| D["Earn 10 points"]
+    C -->|Incorrect| E["Optionally submit a correction"]
+    E --> F["Save feedback and fine-tune"]
+```
+
+## Example walkthrough
+
+Choose **Medium** for a 40-second round. If the prompt shows **7**, draw it and press **Enter**. A correct prediction adds 10 points. If the model guesses **1**, choose **Feedback** and enter **7**. The game saves that drawing with the corrected label and fine-tunes the local model on the collected feedback.
 
 ## 🎮 How to Play
 
